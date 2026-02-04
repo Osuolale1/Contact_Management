@@ -69,7 +69,11 @@ fn main() {
         match user_input {
             1 => {
                 println!("Enter name:");
-                let name = get_input();
+                let name = get_input()
+                    .split_whitespace()
+                    .collect::<Vec<_>>()
+                    .join(" ")
+                    .to_uppercase();
                 println!("Enter phone:");
                 let phone = get_input();
                 println!("Enter email:");
